@@ -9,13 +9,17 @@ type Column<T> = {
 export function Table<T>({
   columns,
   data,
+  loading,
 }: {
   columns: Column<T>[];
   data: T[];
+  loading?: boolean;
 }) {
   return (
     <>
-      {data.length === 0 ? (
+      {loading ? (
+        <div className="p-4 text-center">Loading...</div>
+      ) : data.length === 0 ? (
         <div className="p-4 text-center text-gray-500">No data available</div>
       ) : (
         <table className="min-w-full text-sm">

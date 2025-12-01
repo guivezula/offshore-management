@@ -9,19 +9,20 @@ export default function ListPage() {
 
 
   return (
-    <Page title="Projects" actionLabel="New project" onActionClick={() => navigate("/projects/new")}>
-      {isLoading ? (
-        <div>Loading...</div>
-      ) : (
-        <Table
-          data={data || []}
-          columns={[
-            { key: "name_project", header: "Name" },
-            { key: "project_id", header: "UUID" },
-            { key: "created_at", header: "Created" },
-          ]}
-        />
-      )}
+    <Page
+      title="Projects"
+      actionLabel="New project"
+      onActionClick={() => navigate("/projects/new")}
+    >
+      <Table
+        data={data || []}
+        columns={[
+          { key: "name_project", header: "Name" },
+          { key: "project_id", header: "UUID" },
+          { key: "created_at", header: "Created" },
+        ]}
+        loading={isLoading}
+      />
     </Page>
   );
 }
