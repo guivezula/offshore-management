@@ -1,73 +1,85 @@
-# React + TypeScript + Vite
+# 🚢 Offshore Management Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A lightweight React-based dashboard for managing **projects**, **reservoirs**, and **well targets**.  
+This project was built as part of a technical challenge and focuses on clean architecture, reusable components, and a simple but efficient UI.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Tech Stack
 
-## React Compiler
+- **React + TypeScript**
+- **Vite**
+- **Node.js +20**
+- **TailwindCSS**
+- **React Query (TanStack Query)**
+- **React Hook Form**
+- **React Router DOM**
+- **Axios**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 📂 Project Structure
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+  src/
+  api/              # axios instance
+  components/       # reusable UI components (Table, Select, Page, Input...)
+  pages/            # page modules (Dashboard, Projects, Reservoirs, Well Targets)
+    projects/
+      ListPage.tsx
+      FormPage.tsx
+  queries/          # React Query hooks for API endpoints
+  router/           # application routes
+  types/            # TypeScript interfaces and models
+  App.tsx           # main layout (top navigation + outlet)
+  main.tsx         # application entry point
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## ▶️ Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/guivezula/offshore-management.git
+cd offshore-management
 ```
+
+### 2. Install dependencies
+
+```bash
+npm install
+# or
+yarn install
+```
+### 3. Run the development server
+
+```bash
+npm run dev
+# or
+yarn dev
+```
+The application will be available at `http://localhost:5173`.
+
+## 🧱 Features
+- Dashboard summarizing all entities (projects, reservoirs, wells)
+
+- CRUD for projects (create, list)
+
+- Reusable generic table component
+
+- API querying with React Query
+
+- Global navigation with route-based tab system
+
+- Clean and scalable folder structure
+
+- Fully typed codebase with TypeScript
+
+## 📌 Notes
+
+- API endpoints are consumed via the backend provided in the challenge.
+
+- The UI is intentionally minimalistic to focus on architecture, maintainability, and clarity.
