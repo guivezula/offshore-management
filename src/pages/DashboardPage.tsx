@@ -14,7 +14,7 @@ export default function DashboardPage() {
       const count = (wells.data ?? []).filter(
         (w) => w.reservoir_details_id === r.id
       ).length;
-      return { reservoir: r.name_reservoir, wells: count };
+      return { reservoir: r.name_reservoir, wells: count, key: r.id };
     })
     .filter((item) => item.wells > 0);
 
@@ -32,7 +32,7 @@ export default function DashboardPage() {
         </h2>
         {wellsByReservoir.map((item) => (
           <SimpleCard
-            key={item.reservoir}
+            key={item.key}
             title={item.reservoir}
             value={item.wells}
           />
