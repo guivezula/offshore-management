@@ -32,7 +32,7 @@ This project was built as part of a technical challenge and focuses on clean arc
   router/           # application routes
   types/            # TypeScript interfaces and models
   App.tsx           # main layout (top navigation + outlet)
-  main.tsx         # application entry point
+  main.tsx          # application entry point
 ```
 
 
@@ -64,7 +64,7 @@ yarn dev
 The application will be available at `http://localhost:5173`.
 
 ## 🧱 Features
-- Dashboard summarizing all entities (projects, reservoirs, wells)
+- Dashboard summarizing all entities (projects, reservoirs, well targets)
 
 - CRUD for projects (create, list)
 
