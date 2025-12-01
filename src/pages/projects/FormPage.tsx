@@ -29,7 +29,7 @@ export default function FormPage() {
     <Page title="Create Project">
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="mb-6 grid grid-cols-2 gap-2 max-w-lg"
+        className="mb-6 grid grid-cols-2 gap-3 max-w-lg"
       >
         <label>
           <div className="text-sm">Name</div>
