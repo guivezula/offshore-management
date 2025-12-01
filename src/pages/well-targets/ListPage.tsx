@@ -4,13 +4,13 @@ import Page from "../../components/Page";
 import Select from "../../components/Select";
 import { Table } from "../../components/Table";
 import {
-    useWellTargets,
-    useWellTargetsByProject,
+  useWellTargets,
+  useWellTargetsByProject,
 } from "../../queries/well-targets";
 
 export default function ListPage() {
-  const { data: allWells } = useWellTargets();
-  const [projects] = useState(() => new Set(allWells?.map(well => well.project_id)));
+  const { data: allWells, isLoading } = useWellTargets();
+  const projects = new Set(allWells?.map((well) => well.project_id));
   const [projectFilter, setProjectFilter] = useState<string | null>(null);
   const wellsByProject = useWellTargetsByProject(projectFilter || "");
   const navigate = useNavigate();
@@ -46,6 +46,7 @@ export default function ListPage() {
           { key: "project_id", header: "Project UUID" },
           { key: "reservoir_details_id", header: "Reservoir ID" },
         ]}
+        loading={projectFilter ? wellsByProject.isLoading : isLoading}
       />
     </Page>
   );
