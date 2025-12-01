@@ -6,6 +6,7 @@ import ProjectsFormPage from "../pages/projects/FormPage";
 import ProjectsListPage from "../pages/projects/ListPage";
 import ReservoirsFormPage from "../pages/reservoirs/FormPage";
 import ReservoirsListPage from "../pages/reservoirs/ListPage";
+import WellTargetsFormPage from "../pages/well-targets/FormPage";
 import WellTargetsListPage from "../pages/well-targets/ListPage";
 
 export const router = createBrowserRouter([
@@ -22,6 +23,7 @@ export const router = createBrowserRouter([
       { path: "reservoirs/new", element: <ReservoirsFormPage /> },
 
       { path: "well-targets", element: <WellTargetsListPage /> },
+      { path: "well-targets/new", element: <WellTargetsFormPage /> },
     ],
   },
 ]);
