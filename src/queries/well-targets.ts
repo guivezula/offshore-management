@@ -1,8 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../api/api";
-import type { WellTargetsCreate, WellTargetsResponse } from "../types/well";
+import type { WellTargetsCreate, WellTargetsResponse } from "../types/well-target";
 
-export function useWells() {
+export function useWellTargets() {
   return useQuery<WellTargetsResponse[]>({
     queryKey: ["wells"],
     queryFn: async () => {
@@ -12,7 +12,7 @@ export function useWells() {
   });
 }
 
-export function useWellsByProject(projectId: string) {
+export function useWellTargetsByProject(projectId: string) {
   return useQuery<WellTargetsResponse[]>({
     queryKey: ["wells", projectId],
     queryFn: async () => {
@@ -25,7 +25,7 @@ export function useWellsByProject(projectId: string) {
   });
 }
 
-export function useCreateWell() {
+export function useCreateWellTarget() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (payload: WellTargetsCreate) => {

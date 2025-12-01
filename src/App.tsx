@@ -4,7 +4,7 @@ const TABS = [
   { label: "Dashboard", to: "/" },
   { label: "Projects", to: "/projects" },
   { label: "Reservoirs", to: "/reservoirs" },
-  { label: "Wells", to: "/wells" },
+  { label: "Well Targets", to: "/well-targets" },
 ] as const;
 
 export default function App() {
