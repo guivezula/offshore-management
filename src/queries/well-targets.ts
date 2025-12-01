@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { api } from "../api/api";
+import { api } from "../api";
 import type { WellTargetsCreate, WellTargetsResponse } from "../types/well-target";
 
 export function useWellTargets() {
