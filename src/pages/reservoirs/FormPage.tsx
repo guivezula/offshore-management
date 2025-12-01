@@ -26,7 +26,7 @@ export default function FormPage() {
   };
 
   return (
-    <Page title="Create Reservoir"> 
+    <Page title="Create Reservoir">
       <form
         onSubmit={handleSubmit(onSubmit)}
         className="mb-6 grid grid-cols-2 gap-2 max-w-lg"
@@ -40,12 +40,25 @@ export default function FormPage() {
           <Select
             disabled={isLoading}
             {...register("project_id", { required: true })}
-            options={(projects ?? []).map(item => ({ label: item.name_project, value: String(item.project_id) }))}
+            options={(projects ?? []).map((item) => ({
+              label: item.name_project,
+              value: String(item.project_id),
+            }))}
           />
         </label>
         <div className="col-span-2">
           <button className="px-3 py-2 bg-blue-600 text-white rounded">
             Create
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              reset();
+              navigate("/reservoirs");
+            }}
+            className="ml-2 px-3 py-2 bg-gray-300 text-black rounded"
+          >
+            Cancel
           </button>
         </div>
       </form>
